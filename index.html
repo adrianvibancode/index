@@ -1,242 +1,365 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>Home</title>
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto">
-          
-          <li class="nav-item active">
-            <a class="nav-link" href="#">
-              Adrian Vibanco Rosales 
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-
-          <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Docs
-              </a>
-
-            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-
-              <a class="dropdown-item" href="#">Software Enginering</a>
-              <a class="dropdown-item" href="#">UX/UI</a>
-              <a class="dropdown-item" href="#">Data Science</a>
-              
-              <div class="dropdown-divider"></div>
-
-              <a class="dropdown-item" href="#">Art</a>
-              <a class="dropdown-item" href="#">Music</a>
-            </div>
-          </li> 
-
-        </ul>
-
-        <form class="form-inline my-2 my-lg-0">
-          <input class="form-control mr-sm-2" type="search" placeholder="SAY, HI" aria-label="code">
-          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">RUN</button>
-        </form>
-
-
-      </div>
-    </nav>
-
-
-    <!-- Bootstrap -->
-    <link href="css/bootstrap-4.4.1.css" rel="stylesheet">
+    <meta name="theme-color" content="#10121b">
+    <meta name="description" content="Portafolio de Adrián Vibanco Rosales: desarrollo de software, diseño, aprendizaje y proyectos creativos.">
+    <title>Adrián Vibanco Rosales — Desarrollo, diseño y otras ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/portfolio.css" rel="stylesheet">
+    <script defer src="js/portfolio.js"></script>
   </head>
-
-
-  
-
-
   <body>
-    
-    <section>
-      <div class="jumbotron text-center mt-2">
-        <div class="container">
-          <div class="row">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-            <div class="col-12">
-              <img class="mr-3" src="images/perfil300x300.png">
-              <h1>Hi!, I'm Adrian Vibanco Rosales</h1>
-              <p>Developer and Designer</p>
-              <p><a class="btn btn-primary btn-lg" href="#" role="button">Download PDF »</a></p>  
+    <header class="site-header">
+      <nav class="nav-shell glass" aria-label="Navegación principal">
+        <a class="wordmark" href="#inicio" aria-label="Adrián Vibanco, inicio">AV<span>.</span></a>
+        <div class="nav-links" id="nav-links">
+          <a href="#historia">Sobre mí</a>
+          <a href="#experiencia">Trayectoria</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#aprendizaje">Aprendizaje</a>
+          <a class="nav-contact" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a tema claro">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+          <span class="theme-toggle-label">Claro</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="hero section-wrap" id="inicio">
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot"></span> TAMPICO, TAMPS. · TECNOLOGÍA Y CREATIVIDAD</p>
+          <h1>Hola, soy<br><span class="serif-accent">Adrián</span><span class="hero-period">.</span></h1>
+          <p class="hero-subtitle">Construyo con código, diseño con intención y sigo la curiosidad hacia nuevas ideas.</p>
+          <div class="hero-actions">
+            <button class="button button-download" id="download-cv" type="button">Descargar CV en PDF <span aria-hidden="true">↓</span></button>
+            <a class="button button-primary" href="#proyectos">Explorar mi trabajo <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/adrianvibanco/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-line" aria-hidden="true"></span>
+            <span>Desarrollo de software <b>·</b> UX/UI <b>·</b> Datos <b>·</b> Creatividad</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Retrato de Adrián Vibanco">
+          <div class="portrait-frame glass">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <img src="images/perfil300x300.png" alt="Retrato de Adrián Vibanco Rosales">
+            <div class="portrait-caption">
+              <span class="caption-mark">AV / 01</span>
+              <span>Ideas que conectan<br>personas y tecnología.</span>
             </div>
-          
           </div>
+          <span class="float-tag tag-code">{" hola": "mundo" }</span>
+          <span class="float-tag tag-year">INGENIERÍA + ARTE</span>
         </div>
-      </div>
-    </section>
-    <section>
-      <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h1>About</h1>
-            <p>Adrian Vibanco Rosales is a student with a bachelor’s degree focused on Computer Science from Tamaulipas State University. With a passion for the social system, data science, and UI/UX. Always focused on good software development practices and constantly searching for new knowledge and skills, to provide the best possible quality within the limits of cost and time.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section>
-      <div class="container mt-2">
-        
-        <div class="row">
-          
-          <div class="col-12 text-center">
-            <h1>Experience</h1>
-          </div>
+        <a class="scroll-cue" href="#historia"><span></span> DESLIZA PARA EXPLORAR</a>
+      </section>
 
-          <div class="col-md-4 col-12">
-            
-            <ul class="list-unstyled">
-              <li class="media">
-                <img class="mr-3" src="images/35X35.gif" alt="Generic placeholder image">
-                <div class="media-body">
-                  <h5 class="mt-0 mb-1">UAT-ACM Student Chapter</h5>
-                    Impartí cursos de fundamentos de programación, programación orientada a objetos y estructuras de datos
-                    
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-4 col-12">
-            <ul class="list-unstyled">
-              <li class="media">
-                <img class="mr-3" src="images/35X35.gif" alt="Generic placeholder image">
-                <div class="media-body">
-                  <h5 class="mt-0 mb-1">GSP Pemex URE-ULA</h5>
-                  Sistema de calculo de vacaciones.
-                  Calculo de gradiente
-                  Análisis de estructura de la red.
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-4 col-12">
-            <ul class="list-unstyled">
-              <li class="media">
-                <img class="mr-3" src="images/35X35.gif" alt="Generic placeholder image">
-                <div class="media-body">
-                  <h5 class="mt-0 mb-1">Facultad de Comercio y Administración Tampico</h5>
-                  Sistema biometrico
-                  Base de datos
-                  UX/UI
-                  IT
-                </div>
-              </li>
-            </ul>
+      <section class="intro-section section-wrap" id="historia">
+        <div class="section-kicker reveal"><span>01</span> / UN POCO DE CONTEXTO</div>
+        <div class="intro-grid">
+          <h2 class="section-title reveal">Una mente curiosa,<br><span class="serif-accent">varios lenguajes.</span></h2>
+          <div class="intro-copy reveal">
+            <p>Soy Adrián Vibanco Rosales. Mi formación en ciencias computacionales se cruza con el desarrollo de software, la experiencia de usuario, los datos y los sistemas sociales.</p>
+            <p>Me gusta aprender, compartir lo que descubro y convertir problemas reales en herramientas útiles. Este espacio también reunirá mi historia, proyectos de aprendizaje y trabajo creativo.</p>
+            <a class="underlined-link" href="#experiencia">Ver mi trayectoria <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-      </div>
-    </section>
-    <section>
-      <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h2>Certifications</h2>
-            <p>Human aspects</p>
-          </div>
+        <div class="profile-facts reveal" aria-label="Formación y ubicación">
+          <div><span>FORMACIÓN</span><strong>Universidad Autónoma de Tamaulipas</strong></div>
+          <div><span>UBICACIÓN</span><strong>Tampico, Tamps.</strong></div>
         </div>
-        <div class="row">
-          <div class="col-md-6 col-12 text-center">
-            <img class="img-fluid" src="images/400x400.gif" alt="">
-            <h4>Diplomado en Recursos humanos</h4>
-            <h6>Lorem ipsum dolor sit amet, consectetur elit</h6>
-          </div>
-          <div class="col-md-6 col-12 text-center mt-md-0 mt-2">
-            <img class="img-fluid" src="images/400x400.gif" alt="">
-            <h4>Inteligencia artificial</h4>
-            <h6>Lorem ipsum dolor sit amet, consectetur elit</h6>
-          </div>
+        <div class="values-row reveal">
+          <span>01 — Resolver con empatía</span>
+          <span>02 — Aprender haciendo</span>
+          <span>03 — Crear sin fronteras</span>
         </div>
-        <div class="row mt-2">
+      </section>
 
-          <div class="col-12 text-center">
-            <p>Aprende.org</p>
+      <section class="experience-section section-wrap" id="experiencia">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker"><span>02</span> / EXPERIENCIA</div>
+            <h2 class="section-title">Del problema<br><span class="serif-accent">a la posibilidad.</span></h2>
           </div>
-        
+          <p class="section-aside">Experiencias construyendo, colaborando y compartiendo conocimiento.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card glass reveal">
+            <span class="timeline-index">01</span>
+            <div class="timeline-main">
+              <p class="eyebrow">ENSEÑANZA · COMUNIDAD</p>
+              <h3>UAT — ACM Student Chapter</h3>
+              <p>Impartí cursos de fundamentos de programación, programación orientada a objetos y estructuras de datos.</p>
+              <div class="tag-list"><span>Enseñanza</span><span>Programación</span><span>Comunidad</span></div>
+            </div>
+            <span class="timeline-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="timeline-card glass reveal">
+            <span class="timeline-index">02</span>
+            <div class="timeline-main">
+              <p class="eyebrow">SISTEMAS · OPERACIONES</p>
+              <h3>GSP Pemex URE-ULA</h3>
+              <p>Participé en un sistema de cálculo de vacaciones, cálculo de gradiente y análisis de estructura de red.</p>
+              <div class="tag-list"><span>Sistemas</span><span>Análisis</span><span>Operaciones</span></div>
+            </div>
+            <span class="timeline-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="timeline-card glass reveal">
+            <span class="timeline-index">03</span>
+            <div class="timeline-main">
+              <p class="eyebrow">TECNOLOGÍA · UX/UI</p>
+              <h3>Facultad de Comercio y Administración Tampico</h3>
+              <p>Participé en tres sistemas: biométrico; Validación y Registro; y administración/edición de usuarios del Centro de Cómputo. También trabajé con bases de datos, UX/UI y soporte de TI.</p>
+              <div class="tag-list"><span>UX/UI</span><span>Datos</span><span>TI</span></div>
+            </div>
+            <span class="timeline-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
 
-          <div class="col-md-3 col-6"><img class="img-fluid float-right" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6"><img class="img-fluid float-left" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6 mt-md-0 mt-1"><img class="img-fluid float-right" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6 mt-md-0 mt-1"><img class="img-fluid float-left" src="images/200x200.gif" alt=""></div>
+      <section class="projects-section section-wrap" id="proyectos">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker"><span>03</span> / PROYECTOS Y EXPLORACIONES</div>
+            <h2 class="section-title">Ideas en <span class="serif-accent">movimiento.</span></h2>
+          </div>
+          <p class="section-aside">Software, diseño, herramientas y experimentos que conectan tecnología con ideas.</p>
         </div>
-        <hr>
-        <div class="row">
-          <div class="col-md-3 col-6"><img class="img-fluid float-right" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6"><img class="img-fluid float-left" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6 mt-md-0 mt-1"><img class="img-fluid float-right" src="images/200x200.gif" alt=""></div>
-          <div class="col-md-3 col-6 mt-md-0 mt-1"><img class="img-fluid float-left" src="images/200x200.gif" alt=""></div>
-        </div>
-      </div>
-    </section>
-    <hr>
-    <section>
-      <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h1>Lorem ipsum dolor sit amet</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quibusdam, magni, doloribus, possimus eum sapiente deleniti doloremque fugit ut expedita molestiae iusto debitis eveniet modi obcaecati ipsam quos quis labore dicta.</p>
-            <button type="button" class="btn btn-success">Get in touch</button>
+        <div class="ecosystem-banner glass reveal">
+          <div class="ecosystem-map" aria-hidden="true">
+            <span class="map-node map-grow">GROW</span>
+            <span class="map-node map-norver">NORVER</span>
+            <span class="map-center">IDEAS<br>EN COMÚN</span>
+            <span class="map-node map-si">SI</span>
+            <span class="map-node map-vibancode">VIBANCODE</span>
+          </div>
+          <div>
+            <p class="eyebrow">UN ECOSISTEMA · CUATRO INICIATIVAS</p>
+            <h3>Conocimiento que conecta ideas y soluciones.</h3>
+            <p>GROW explora redes y marketing; NORVER, consultoría estratégica; SI, servicios técnicos; y Vibancode, contenido y comunidad.</p>
           </div>
         </div>
-      </div>
-    </section>
-    <hr>
-    <div class="section">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4 col-12">
-            <h3 class="text-center">WHO WE ARE</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus, ducimus, sit, quibusdam quidem recusandae veniam eos quod error nisi repellat excepturi laboriosam aspernatur suscipit possimus consectetur dolores nihil labore quas eius illo accusamus nulla sed blanditiis porro accusantium. Perspiciatis, perferendis!</p>
+        <div class="project-search reveal">
+          <label class="search-label" for="project-search-input">BUSCAR PROYECTOS POR NOMBRE O ETIQUETA</label>
+          <div class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="project-search-input" type="search" placeholder="Ej. marketing, Python, diseño…" autocomplete="off" aria-controls="project-results">
+            <button type="button" class="search-clear" id="project-search-clear" aria-label="Limpiar búsqueda">×</button>
           </div>
-          <div class="col-md-4 col-12">
-            <h3 class="text-center">GET IN TOUCH</h3>
-            <address class="text-center">
-              <strong>MyCompany, Inc.</strong><br>
-              Sunny Autumn Plaza, Grand Coulee,<br>
-              CA, 91308-4075, US<br>
-              <abbr title="Phone">P:</abbr> (123) 456-7890
-            </address>
+          <div class="filter-chips" role="group" aria-label="Filtrar proyectos por etiqueta">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-chip" type="button" data-filter="software" aria-pressed="false">Software</button>
+            <button class="filter-chip" type="button" data-filter="estrategia" aria-pressed="false">Estrategia</button>
+            <button class="filter-chip" type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+            <button class="filter-chip" type="button" data-filter="tecnologia" aria-pressed="false">Tecnología</button>
+            <button class="filter-chip" type="button" data-filter="aprendizaje" aria-pressed="false">Aprendizaje</button>
+            <button class="filter-chip" type="button" data-filter="creatividad" aria-pressed="false">Creatividad</button>
           </div>
-          <div class="col-md-4 col-12">
-            <h3 class="text-center">NEWSLETTER</h3>
-            <form>
-              <div class="form-group col-12">
-                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
-                <button type="submit" class="btn btn-dark mt-2">Subscribe</button>
-              </div>
-            </form>
+          <p class="search-status" id="project-search-status" aria-live="polite"></p>
+        </div>
+        <div class="project-grid" id="project-results">
+          <article class="project-card project-large reveal" data-tags="videojuego narrativa creatividad software desarrollo">
+            <div class="project-art art-gradient" aria-hidden="true"><span>∇</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">VIDEOJUEGO WEB · NARRATIVA</p>
+              <h3>IXA &amp; Ácatl</h3>
+              <p>Aventura narrativa de plataformas, histórica y mitológica, sobre origen, pertenencia y libertad.</p>
+              <span class="project-index">PROYECTO / 01</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/ixa-catl" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="norver estrategia consultoria negocios tecnologia">
+            <div class="project-art art-norver" aria-hidden="true"><span>N</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">ESTRATEGIA · MODELO DE NEGOCIO</p>
+              <h3>NORVER Consultores</h3>
+              <p>Consultoría, capacitación y estrategia para acompañar a organizaciones y generar valor.</p>
+              <span class="project-index">PROYECTO / 02</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/NORVER" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="grow marketing analisis redes contenido estrategia">
+            <div class="project-art art-grow" aria-hidden="true"><span>G</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">ANÁLISIS DE REDES · MARKETING</p>
+              <h3>GROW</h3>
+              <p>Página de Facebook para canalizar información de interés y explorar análisis de redes y marketing.</p>
+              <span class="project-index">PROYECTO / 03</span>
+              <a class="project-platform" href="https://www.facebook.com/adrianvibancogrow/" target="_blank" rel="noopener noreferrer">Página de Facebook ↗</a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="soluciones integrales soporte tecnico infraestructura tecnologia servicios">
+            <div class="project-art art-si" aria-hidden="true"><span>SI</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">IMPLEMENTACIÓN · MANTENIMIENTO · SOPORTE</p>
+              <h3>Soluciones Integrales</h3>
+              <p>La parte técnica del ecosistema: implementación, mantenimiento y soporte de soluciones tecnológicas.</p>
+              <span class="project-index">PROYECTO / 04</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/SI" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="fcat cti biometrico validacion validacionregistro registro api php ctirecep ctirecepdb sql tsql base datos usuarios edicion centro computo software tecnologia">
+            <div class="project-art art-fcat" aria-hidden="true"><span>CTI</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">FCAT · CENTRO DE CÓMPUTO</p>
+              <h3>Sistemas de gestión y acceso</h3>
+              <ul class="project-systems">
+                <li><strong>Sistema biométrico</strong><span>Gestión de registros biométricos.</span></li>
+                <li><strong>Validación y Registro</strong><span>CTIRecep API en PHP y base de datos CTIRECEPDB desarrollada en T-SQL.</span></li>
+                <li><strong>Edición de Usuarios</strong><span>Gestión de usuarios, grupos, horarios y alumnos del Centro de Cómputo.</span></li>
+              </ul>
+              <span class="project-index">PROYECTO / 05</span>
+              <span class="project-platform">FCAT · SISTEMAS INTERNOS</span>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="vibancode youtube facebook creatividad contenido tecnologia">
+            <div class="project-art art-vibancode" aria-hidden="true"><span>v[code]</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">CONTENIDO · COMUNIDAD</p>
+              <h3>Vibancode</h3>
+              <p>Proyecto personal presente en YouTube y Facebook.</p>
+              <span class="project-index">PROYECTO / 06</span>
+              <a class="repo-link" href="https://www.youtube.com/@adrianvibancode" target="_blank" rel="noopener noreferrer">Canal de YouTube <span aria-hidden="true">↗</span></a>
+              <a class="project-platform" href="https://www.facebook.com/adrianvibancode/" target="_blank" rel="noopener noreferrer">Página de Facebook ↗</a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="python grafos software tecnologia">
+            <div class="project-art art-network" aria-hidden="true"><span>⌘</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">PYTHON · TEORÍA DE GRAFOS</p>
+              <h3>Holographic Perception</h3>
+              <p>Implementación de conceptos de teoría de grafos en Python.</p>
+              <span class="project-index">PROYECTO / 07</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/holographic_perception_system" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="powershell automatizacion software tecnologia">
+            <div class="project-art art-vacation" aria-hidden="true"><span>&gt;_</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">POWERSHELL · ADMINISTRACIÓN DE TI</p>
+              <h3>PowerShell Utilities</h3>
+              <p>Scripts para tareas de mantenimiento y gestión de equipos y usuarios.</p>
+              <span class="project-index">PROYECTO / 08</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/powershell_util" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal" data-tags="inteligencia artificial python aprendizaje datos">
+            <div class="project-art art-ai" aria-hidden="true"><span>AI</span><i></i></div>
+            <div class="project-info">
+              <p class="eyebrow">PYTHON · INTELIGENCIA ARTIFICIAL</p>
+              <h3>Apuntes de Inteligencia Artificial</h3>
+              <p>Notas y ejercicios de un curso de inteligencia artificial reunidos en notebooks.</p>
+              <span class="project-index">PROYECTO / 09</span>
+              <a class="repo-link" href="https://github.com/adrianvibancode/inteligencia_artificial_notebook" target="_blank" rel="noopener noreferrer">Explorar repositorio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card project-wide learning-project reveal" data-tags="documentacion latex aprendizaje educacion">
+            <div class="project-info">
+              <p class="eyebrow">DOCUMENTACIÓN · LATEX</p>
+              <h3>Apuntes propedéuticos</h3>
+              <p>Proyecto de digitalización y composición tipográfica de apuntes históricos. Prepararé un enlace público cuando esté disponible.</p>
+              <span class="project-index">PROYECTO / 10</span>
+            </div>
+            <div class="project-art art-notes" aria-hidden="true"><span>∑</span><i></i></div>
+          </article>
+        </div>
+        <p class="search-empty" id="project-search-empty" hidden>No encontré proyectos con esa búsqueda. Prueba otra etiqueta.</p>
+      </section>
+
+      <section class="learning-section section-wrap" id="aprendizaje">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker"><span>04</span> / APRENDER Y COMPARTIR</div>
+            <h2 class="section-title">Siempre en <span class="serif-accent">proceso.</span></h2>
+          </div>
+          <p class="section-aside">Lo que aprendo también quiero ponerlo en común: cursos, recursos y pequeñas guías.</p>
+        </div>
+        <div class="learning-grid">
+          <article class="learning-card glass reveal">
+            <span class="learning-symbol" aria-hidden="true">↗</span>
+            <p class="eyebrow">FORMACIÓN</p>
+            <h3>Diplomado en<br>Recursos Humanos</h3>
+            <p>Una mirada a las personas y los sistemas de trabajo.</p>
+          </article>
+          <article class="learning-card glass reveal">
+            <span class="learning-symbol" aria-hidden="true">✳</span>
+            <p class="eyebrow">EXPLORACIÓN</p>
+            <h3>Inteligencia<br>Artificial</h3>
+            <p>Aprendizaje continuo en tecnologías emergentes.</p>
+          </article>
+          <article class="learning-card learning-feature reveal">
+            <div>
+              <p class="eyebrow">LO QUE COMPARTO</p>
+              <h3>Aprender también es enseñar.</h3>
+              <p>En el capítulo estudiantil UAT-ACM impartí cursos de programación y estructuras de datos. Aquí irán recursos y videos para que más personas puedan aprender.</p>
+            </div>
+            <span class="feature-mark" aria-hidden="true">↗</span>
+          </article>
+        </div>
+        <div class="learning-footnote">
+          <span>Recursos y videos:</span>
+          <a href="https://www.youtube.com/@adrianvibancode" target="_blank" rel="noopener noreferrer">YouTube · adrianvibancode ↗</a>
+          <a href="https://www.youtube.com/@adrianvibanco" target="_blank" rel="noopener noreferrer">YouTube · adrianvibanco ↗</a>
+        </div>
+      </section>
+
+      <section class="creative-section section-wrap" id="creativo">
+        <div class="section-kicker reveal"><span>05</span> / FUERA DE LA PANTALLA</div>
+        <div class="creative-panel glass reveal">
+          <div class="creative-copy">
+            <p class="eyebrow">OTRAS FORMAS DE CONTAR</p>
+            <h2>También hay<br><span class="serif-accent">sonido e historias.</span></h2>
+            <p>Mi proyecto musical está en Facebook; aquí también irán los episodios de podcast y la historia de vida que quiero compartir.</p>
+          </div>
+          <div class="creative-list">
+            <a href="https://www.facebook.com/adrianvibancomusic" target="_blank" rel="noopener noreferrer"><span>01</span><b>Proyecto musical · Facebook</b><span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/@adrianvibanco" target="_blank" rel="noopener noreferrer"><span>02</span><b>Canal · adrianvibanco</b><span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/@adrianvibancode" target="_blank" rel="noopener noreferrer"><span>03</span><b>Canal · adrianvibancode</b><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/adrianvibancode/Historia-de-vida" target="_blank" rel="noopener noreferrer"><span>04</span><b>Mi historia de vida</b><span aria-hidden="true">↗</span></a>
+            <p>Autobiografía y proyecto personal de legado.</p>
           </div>
         </div>
-      </div>
-    </div>
-    <hr>
-    <footer class="text-center">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <p>Copyright © MyCompany. All rights reserved.</p>
+      </section>
+
+      <section class="contact-section section-wrap" id="contacto">
+        <div class="contact-panel reveal">
+          <div class="section-kicker"><span>06</span> / SIGUIENTE CAPÍTULO</div>
+          <h2>¿Hacemos algo<br><span class="serif-accent">interesante?</span></h2>
+          <p>¿Tienes una idea, proyecto o pregunta? Escríbeme o encuentra mis perfiles.</p>
+          <a class="button button-light" href="mailto:adrianvibanco@outlook.com">Escríbeme <span aria-hidden="true">↗</span></a>
+          <div class="contact-links" aria-label="Perfiles sociales">
+            <a href="https://www.linkedin.com/in/adrianvibanco/" target="_blank" rel="noopener noreferrer">LINKEDIN <span aria-hidden="true">↗</span></a>
+            <a href="https://twitter.com/adrianvibanco" target="_blank" rel="noopener noreferrer">X / TWITTER <span aria-hidden="true">↗</span></a>
+            <a href="https://www.twitch.tv/adrianvibancode" target="_blank" rel="noopener noreferrer">TWITCH <span aria-hidden="true">↗</span></a>
           </div>
+          <span class="contact-spark" aria-hidden="true">✳</span>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-wrap">
+      <a class="wordmark" href="#inicio">AV<span>.</span></a>
+      <p>Hecho con curiosidad por Adrián Vibanco Rosales.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/adrianvibanco/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+        <a href="https://www.youtube.com/@adrianvibanco" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+        <a href="https://twitter.com/adrianvibanco" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a href="https://www.twitch.tv/adrianvibancode" target="_blank" rel="noopener noreferrer">TWITCH ↗</a>
       </div>
     </footer>
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="js/jquery-3.4.1.min.js"></script>
-    <!-- Include all compiled plugins (below), or include individual files as needed -->
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap-4.4.1.js"></script>
   </body>
 </html>
