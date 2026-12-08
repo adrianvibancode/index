@@ -13,6 +13,7 @@ El proyecto está construido como una página estática sin dependencias de Node
 - Buscador de proyectos por nombre, etiquetas y contenido.
 - Filtros por categoría y estado de resultados en vivo.
 - Generación de currículum PDF directamente desde el navegador.
+- Sección audiovisual con reproductor adaptable de YouTube.
 - Secciones de perfil, experiencia, proyectos, aprendizaje, creatividad y contacto.
 - Enlaces a LinkedIn, GitHub, YouTube, Facebook, Twitch y Twitter/X.
 - Datos reales de los sistemas FCAT, CTIRecep API y CTIRECEPDB.
@@ -87,6 +88,8 @@ index/
 - GitHub: https://github.com/adrianvibancode
 - YouTube: https://www.youtube.com/@adrianvibancode
 - YouTube: https://www.youtube.com/@adrianvibanco
+- YouTube · Addy Feik: https://www.youtube.com/@AdrianVibancoRosales
+- SoundCloud: https://soundcloud.com/adrianvibanco
 - Facebook GROW: https://www.facebook.com/adrianvibancogrow/
 - Facebook Vibancode: https://www.facebook.com/adrianvibancode/
 - Facebook musical: https://www.facebook.com/adrianvibancomusic

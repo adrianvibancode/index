@@ -312,7 +312,8 @@ function createResumePdf() {
   const experience = [
     ["UAT - ACM Student Chapter", "Impartí cursos de fundamentos de programación, POO y estructuras de datos."],
     ["GSP Pemex URE-ULA", "Participé en un sistema de cálculo de vacaciones, cálculo de gradiente y análisis de red."],
-    ["Facultad de Comercio y Administración Tampico", "Participé en tres sistemas: biométrico; Validación y Registro, con CTIRecep API en PHP y CTIRECEPDB en T-SQL; y administración/edición de usuarios, grupos, horarios y alumnos del Centro de Cómputo. También trabajé con bases de datos, UX/UI y soporte de TI."]
+    ["Facultad de Comercio y Administración Tampico", "Participé en tres sistemas: biométrico; Validación y Registro, con CTIRecep API en PHP y CTIRECEPDB en T-SQL; y administración/edición de usuarios, grupos, horarios y alumnos del Centro de Cómputo. También trabajé con bases de datos, UX/UI y soporte de TI."],
+    ["El Renuevo del Águila / Renovación Cristiana e Invitados", "Conducción del programa de radio El Renuevo del Águila y participación en televisión con Renovación Cristiana e Invitados, transmitido por La Imagen del Puerto en el canal 10.1. Producción de video y grabación."]
   ];
   let leftY = 611;
   experience.forEach(([title, detail]) => {
