@@ -140,17 +140,33 @@
           <p class="section-aside">Software, diseño, herramientas y experimentos que conectan tecnología con ideas.</p>
         </div>
         <div class="ecosystem-banner glass reveal">
-          <div class="ecosystem-map" aria-hidden="true">
-            <span class="map-node map-grow">GROW</span>
-            <span class="map-node map-norver">NORVER</span>
-            <span class="map-center">IDEAS<br>EN COMÚN</span>
-            <span class="map-node map-si">SI</span>
-            <span class="map-node map-vibancode">VIBANCODE</span>
+          <div class="ecosystem-game" id="ecosystem-game" aria-label="Visualización animada del ecosistema de Adrián">
+            <div class="ecosystem-map" id="ecosystem-map">
+              <div class="ecosystem-axis axis-horizontal" aria-hidden="true"></div>
+              <div class="ecosystem-axis axis-vertical" aria-hidden="true"></div>
+              <span class="axis-label axis-individual">INDIVIDUAL</span>
+              <span class="axis-label axis-collective">COLECTIVO</span>
+              <span class="axis-label axis-interior">INTERIOR</span>
+              <span class="axis-label axis-exterior">EXTERIOR</span>
+              <div class="map-center" aria-hidden="true">PROPÓSITO<br>COMPARTIDO</div>
+              <button class="map-node map-grow" type="button" data-ecosystem="grow" aria-label="Ver GROW">
+                <span>G</span><strong>GROW</strong>
+              </button>
+              <button class="map-node map-norver" type="button" data-ecosystem="norver" aria-label="Ver NORVER">
+                <span>N</span><strong>NORVER</strong>
+              </button>
+              <button class="map-node map-si" type="button" data-ecosystem="si" aria-label="Ver Soluciones Integrales">
+                <span>SI</span><strong>SI</strong>
+              </button>
+              <button class="map-node map-vibancode" type="button" data-ecosystem="vibancode" aria-label="Ver Vibancode">
+                <span>&lt;/&gt;</span><strong>VIBANCODE</strong>
+              </button>
+            </div>
           </div>
-          <div>
+          <div class="ecosystem-copy">
             <p class="eyebrow">UN ECOSISTEMA · CUATRO INICIATIVAS</p>
-            <h3>Conocimiento que conecta ideas y soluciones.</h3>
-            <p>GROW explora redes y marketing; NORVER, consultoría estratégica; SI, servicios técnicos; y Vibancode, contenido y comunidad.</p>
+            <h3 id="ecosystem-title">Conocimiento que conecta ideas y soluciones.</h3>
+            <p id="ecosystem-description">GROW explora redes y marketing; NORVER, consultoría estratégica; SI, servicios técnicos; y Vibancode, contenido y comunidad.</p>
           </div>
         </div>
         <div class="project-search reveal">

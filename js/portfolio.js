@@ -59,6 +59,130 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
+const ecosystemGame = document.querySelector("#ecosystem-game");
+
+if (ecosystemGame) {
+  const ecosystemMap = ecosystemGame.querySelector("#ecosystem-map");
+  const ecosystemNodes = Array.from(ecosystemGame.querySelectorAll(".map-node"));
+  const ecosystemTitle = document.querySelector("#ecosystem-title");
+  const ecosystemDescription = document.querySelector("#ecosystem-description");
+  const ecosystemDetails = {
+    grow: {
+      title: "GROW · Aprender y aplicar",
+      description: "Educación, aprendizaje continuo y acompañamiento para desarrollar habilidades, compartir conocimiento y construir comunidad."
+    },
+    norver: {
+      title: "NORVER · Consultar y orientar",
+      description: "Consultoría, capacitación y estrategia para acompañar a organizaciones, mejorar procesos y generar valor."
+    },
+    si: {
+      title: "Soluciones Integrales · Soportar",
+      description: "Implementación, mantenimiento y soporte técnico para cuidar infraestructura, redes y equipos."
+    },
+    vibancode: {
+      title: "Vibancode · Crear e innovar",
+      description: "Desarrollo de software, aplicaciones web y móviles, automatización, integración de APIs y experiencia digital."
+    }
+  };
+
+  const showNodeDetails = (node) => {
+    const detail = ecosystemDetails[node.dataset.ecosystem];
+    ecosystemTitle.textContent = detail.title;
+    ecosystemDescription.textContent = detail.description;
+    ecosystemNodes.forEach((item) => item.classList.toggle("is-active", item === node));
+  };
+
+  const orbitalState = [
+    { node: ecosystemNodes[0], angle: 225 * Math.PI / 180, speed: 0.00018, radiusX: 0.28, radiusY: 82 },
+    { node: ecosystemNodes[1], angle: 315 * Math.PI / 180, speed: 0.00015, radiusX: 0.28, radiusY: 82 },
+    { node: ecosystemNodes[2], angle: 135 * Math.PI / 180, speed: 0.00016, radiusX: 0.28, radiusY: 82 },
+    { node: ecosystemNodes[3], angle: 45 * Math.PI / 180, speed: 0.00019, radiusX: 0.28, radiusY: 82 }
+  ];
+  let dragState = null;
+  let didDrag = false;
+  let lastFrame = performance.now();
+
+  ecosystemNodes.forEach((node) => {
+    node.addEventListener("click", () => {
+      if (!didDrag) showNodeDetails(node);
+      didDrag = false;
+    });
+
+    node.addEventListener("pointerdown", (event) => {
+      const state = orbitalState.find((item) => item.node === node);
+      const rect = ecosystemMap.getBoundingClientRect();
+      const nodeRect = node.getBoundingClientRect();
+      dragState = {
+        state,
+        offsetX: event.clientX - (nodeRect.left + nodeRect.width / 2),
+        offsetY: event.clientY - (nodeRect.top + nodeRect.height / 2),
+        rect
+      };
+      didDrag = false;
+      node.setPointerCapture(event.pointerId);
+      node.classList.add("is-dragging");
+      showNodeDetails(node);
+    });
+
+    node.addEventListener("pointermove", (event) => {
+      if (!dragState || dragState.state.node !== node) return;
+      const rect = dragState.rect;
+      const radius = node.offsetWidth / 2;
+      const left = event.clientX - rect.left - dragState.offsetX;
+      const top = event.clientY - rect.top - dragState.offsetY;
+      node.style.left = `${Math.max(radius, Math.min(rect.width - radius, left))}px`;
+      node.style.top = `${Math.max(radius, Math.min(rect.height - radius, top))}px`;
+      const dx = (left - rect.width / 2) / Math.max(rect.width / 2, 1);
+      const dy = (top - rect.height / 2) / Math.max(rect.height / 2, 1);
+      dragState.state.radiusX = Math.min(0.42, Math.max(0.16, 0.28 + dx * 0.12));
+      dragState.state.radiusY = Math.min(112, Math.max(48, 82 + dy * 34));
+      didDrag = true;
+    });
+
+    node.addEventListener("pointerup", (event) => {
+      if (!dragState || dragState.state.node !== node) return;
+      const rect = ecosystemMap.getBoundingClientRect();
+      const nodeRect = node.getBoundingClientRect();
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const left = nodeRect.left - rect.left + nodeRect.width / 2;
+      const top = nodeRect.top - rect.top + nodeRect.height / 2;
+      dragState.state.angle = Math.atan2(top - centerY, left - centerX);
+      dragState.state.speed *= 1.04;
+      if (dragState.state.speed > 0.00024) dragState.state.speed = 0.00024;
+      node.classList.remove("is-dragging");
+      node.releasePointerCapture(event.pointerId);
+      dragState = null;
+    });
+  });
+
+  const animateEcosystem = (now) => {
+    const rect = ecosystemMap.getBoundingClientRect();
+    const elapsed = Math.min(now - lastFrame, 32);
+    lastFrame = now;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    orbitalState.forEach((item) => {
+      if (dragState && dragState.state === item) return;
+      if (!document.hidden && !reduceMotion) item.angle += item.speed * elapsed;
+      const radiusX = Math.min(rect.width * item.radiusX, 145);
+      const depth = Math.sin(item.angle);
+      const left = centerX + Math.cos(item.angle) * radiusX;
+      const top = centerY + depth * item.radiusY;
+      item.node.style.left = `${left}px`;
+      item.node.style.top = `${top}px`;
+    const depthScale = 0.78 + ((depth + 1) / 2) * 0.32;
+    item.node.style.scale = depthScale.toFixed(3);
+    item.node.style.zIndex = depth > 0 ? "5" : "3";
+    });
+    requestAnimationFrame(animateEcosystem);
+  };
+
+  requestAnimationFrame(animateEcosystem);
+}
+
 const projectSearch = document.querySelector("#project-search-input");
 const projectCards = Array.from(document.querySelectorAll(".project-card[data-tags]"));
 const filterButtons = Array.from(document.querySelectorAll(".filter-chip"));
