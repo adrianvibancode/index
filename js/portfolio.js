@@ -93,10 +93,10 @@ if (ecosystemGame) {
   };
 
   const orbitalState = [
-    { node: ecosystemNodes[0], angle: 225 * Math.PI / 180, speed: 0.00018, radiusX: 0.28, radiusY: 82 },
-    { node: ecosystemNodes[1], angle: 315 * Math.PI / 180, speed: 0.00015, radiusX: 0.28, radiusY: 82 },
-    { node: ecosystemNodes[2], angle: 135 * Math.PI / 180, speed: 0.00016, radiusX: 0.28, radiusY: 82 },
-    { node: ecosystemNodes[3], angle: 45 * Math.PI / 180, speed: 0.00019, radiusX: 0.28, radiusY: 82 }
+    { node: ecosystemNodes[0], longitude: 215 * Math.PI / 180, latitude: -22 * Math.PI / 180, speed: 0.00018, tilt: 8 * Math.PI / 180 },
+    { node: ecosystemNodes[1], longitude: 335 * Math.PI / 180, latitude: 18 * Math.PI / 180, speed: 0.00015, tilt: -12 * Math.PI / 180 },
+    { node: ecosystemNodes[2], longitude: 145 * Math.PI / 180, latitude: 32 * Math.PI / 180, speed: 0.00016, tilt: 18 * Math.PI / 180 },
+    { node: ecosystemNodes[3], longitude: 25 * Math.PI / 180, latitude: -28 * Math.PI / 180, speed: 0.00019, tilt: -18 * Math.PI / 180 }
   ];
   let dragState = null;
   let didDrag = false;
@@ -132,10 +132,10 @@ if (ecosystemGame) {
       const top = event.clientY - rect.top - dragState.offsetY;
       node.style.left = `${Math.max(radius, Math.min(rect.width - radius, left))}px`;
       node.style.top = `${Math.max(radius, Math.min(rect.height - radius, top))}px`;
-      const dx = (left - rect.width / 2) / Math.max(rect.width / 2, 1);
-      const dy = (top - rect.height / 2) / Math.max(rect.height / 2, 1);
-      dragState.state.radiusX = Math.min(0.42, Math.max(0.16, 0.28 + dx * 0.12));
-      dragState.state.radiusY = Math.min(112, Math.max(48, 82 + dy * 34));
+      const dx = (left - rect.width / 2) / Math.max(rect.width * 0.38, 1);
+      const dy = (top - rect.height / 2) / Math.max(rect.height * 0.38, 1);
+      dragState.state.longitude = Math.atan2(dy, dx);
+      dragState.state.latitude = Math.max(-55, Math.min(55, dy * 42)) * Math.PI / 180;
       didDrag = true;
     });
 
@@ -147,7 +147,8 @@ if (ecosystemGame) {
       const centerY = rect.height / 2;
       const left = nodeRect.left - rect.left + nodeRect.width / 2;
       const top = nodeRect.top - rect.top + nodeRect.height / 2;
-      dragState.state.angle = Math.atan2(top - centerY, left - centerX);
+      dragState.state.longitude = Math.atan2((top - centerY) / 100, (left - centerX) / 100);
+      dragState.state.latitude = Math.max(-55, Math.min(55, ((top - centerY) / rect.height) * 180)) * Math.PI / 180;
       dragState.state.speed *= 1.04;
       if (dragState.state.speed > 0.00024) dragState.state.speed = 0.00024;
       node.classList.remove("is-dragging");
@@ -166,14 +167,18 @@ if (ecosystemGame) {
 
     orbitalState.forEach((item) => {
       if (dragState && dragState.state === item) return;
-      if (!document.hidden && !reduceMotion) item.angle += item.speed * elapsed;
-      const radiusX = Math.min(rect.width * item.radiusX, 145);
-      const depth = Math.sin(item.angle);
-      const left = centerX + Math.cos(item.angle) * radiusX;
-      const top = centerY + depth * item.radiusY;
+    if (!document.hidden && !reduceMotion) item.longitude += item.speed * elapsed;
+    const sphereRadiusX = Math.min(rect.width * 0.34, 170);
+    const sphereRadiusY = Math.min(rect.height * 0.38, 112);
+    const cosLatitude = Math.cos(item.latitude);
+    const depth = Math.sin(item.longitude) * cosLatitude;
+    const x = Math.cos(item.longitude) * cosLatitude;
+    const y = Math.sin(item.latitude) + Math.sin(item.longitude) * 0.18;
+    const left = centerX + x * sphereRadiusX;
+    const top = centerY + y * sphereRadiusY;
       item.node.style.left = `${left}px`;
       item.node.style.top = `${top}px`;
-    const depthScale = 0.78 + ((depth + 1) / 2) * 0.32;
+    const depthScale = 0.82 + ((depth + 1) / 2) * 0.34;
     item.node.style.scale = depthScale.toFixed(3);
     item.node.style.zIndex = depth > 0 ? "5" : "3";
     });
